@@ -7,20 +7,20 @@ let bundleId = "__BUNDLE_ID__"
 
 let appScheme = Scheme.scheme(
     name: appName,
-    buildAction: .buildAction(targets: [appName]),
+    buildAction: .buildAction(targets: [.target(appName)]),
     testAction: .targets(
-        [.testableTarget(target: testTargetName)],
-        expandVariableFromTarget: appName
+        [.testableTarget(target: .target(testTargetName))],
+        expandVariableFromTarget: .target(appName)
     ),
-    runAction: .runAction(executable: appName),
+    runAction: .runAction(executable: .executable(.target(appName))),
     archiveAction: .archiveAction(configuration: .release),
-    profileAction: .profileAction(executable: appName),
+    profileAction: .profileAction(executable: .executable(.target(appName))),
     analyzeAction: .analyzeAction(configuration: .debug)
 )
 
 let domainScheme = Scheme.scheme(
     name: domainName,
-    buildAction: .buildAction(targets: [domainName]),
+    buildAction: .buildAction(targets: [.target(domainName)]),
     analyzeAction: .analyzeAction(configuration: .debug)
 )
 
