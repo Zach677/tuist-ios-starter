@@ -1,4 +1,5 @@
 import SwiftUI
+import __PROJECT_NAME__Domain
 
 struct HomeView: View {
     var body: some View {
